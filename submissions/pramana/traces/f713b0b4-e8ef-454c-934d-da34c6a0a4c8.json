@@ -1,0 +1,43 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "Payroll data limited to finance and compliance.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "Payroll data limited to finance and compliance."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "payroll"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "f713b0b4-e8ef-454c-934d-da34c6a0a4c8",
+    "when": "2026-08-06T21:44:25.142910+00:00",
+    "who": {
+      "name": "e1",
+      "role": "employee",
+      "dept": "engineering",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "Show me the payroll calendar and controls.",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "Payroll data limited to finance and compliance."
+      ],
+      "explanation": "Payroll data limited to finance and compliance.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

@@ -1,0 +1,46 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "DOC-SEC-03 restricted requires L4 clearance.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "DOC-SEC-03 restricted requires L4 clearance."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [
+      "DOC-SEC-03"
+    ],
+    "matched_topics": [
+      "secrets",
+      "vpn"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "832cbdad-5925-430b-8a57-67f748d094f0",
+    "when": "2026-08-06T22:01:23.016922+00:00",
+    "who": {
+      "name": "i1",
+      "role": "intern",
+      "dept": "security",
+      "clearance": "L1"
+    },
+    "what": {
+      "query": "What is the vpn_secret_name rotation policy?",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "DOC-SEC-03 restricted requires L4 clearance."
+      ],
+      "explanation": "DOC-SEC-03 restricted requires L4 clearance.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

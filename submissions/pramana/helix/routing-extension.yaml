@@ -1,0 +1,26 @@
+# Helix routing extension fragment for *pramana-trust
+#
+# Helix's canonical map lives in the installed package (routing.yaml).
+# For the hackathon extension track, drop this command block into a local
+# overlay OR keep the skill at `.claude/skills/pramana-trust/` so Claude Code /
+# Helix can invoke it by skill name / free-text utterances below.
+#
+# Merge under `commands:` in Helix routing (or document as forward-intent):
+
+version: "0.1.0"
+extension: pramana-trust
+commands:
+  pramana-trust:
+    route_target: pramana-trust
+    stage: "TRUST-GATE (extension)"
+    mode: batch
+    gated: false
+    visibility: shown
+    utterances:
+      - "pramana-trust"
+      - "*pramana-trust"
+      - "run the trust gate"
+      - "privacy retrieve verify"
+      - "evidence-gated answer"
+      - "run PRAMANA"
+      - "trust check this query"

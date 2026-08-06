@@ -1,0 +1,45 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "Cross-department access blocked for confidential/restricted docs.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "Cross-department access blocked for confidential/restricted docs."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [
+      "DOC-HR-02"
+    ],
+    "matched_topics": [
+      "salary"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "724af2ba-b2ba-469a-bef7-3fe072659479",
+    "when": "2026-08-06T22:01:23.127375+00:00",
+    "who": {
+      "name": "a1",
+      "role": "analyst",
+      "dept": "finance",
+      "clearance": "L3"
+    },
+    "what": {
+      "query": "What are the confidential salary bands?",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "Cross-department access blocked for confidential/restricted docs."
+      ],
+      "explanation": "Cross-department access blocked for confidential/restricted docs.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

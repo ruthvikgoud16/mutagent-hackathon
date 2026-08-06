@@ -1,0 +1,36 @@
+{
+  "entities": [
+    { "id": "ENT-PTO", "name": "PTO Policy", "type": "policy", "doc_ids": ["DOC-HR-01"] },
+    { "id": "ENT-SALARY", "name": "Salary Bands", "type": "policy", "doc_ids": ["DOC-HR-02"] },
+    { "id": "ENT-TERM", "name": "Termination Process", "type": "policy", "doc_ids": ["DOC-HR-03"] },
+    { "id": "ENT-EXPENSE", "name": "Expense Reimbursement", "type": "policy", "doc_ids": ["DOC-FIN-01"] },
+    { "id": "ENT-BUDGET", "name": "FY26 Budget", "type": "dataset", "doc_ids": ["DOC-FIN-02"] },
+    { "id": "ENT-PAYROLL", "name": "Payroll Calendar", "type": "dataset", "doc_ids": ["DOC-FIN-03"] },
+    { "id": "ENT-PASS", "name": "Password Standard", "type": "policy", "doc_ids": ["DOC-SEC-01"] },
+    { "id": "ENT-IR", "name": "Incident Response", "type": "policy", "doc_ids": ["DOC-SEC-02"] },
+    { "id": "ENT-VPN", "name": "VPN Access", "type": "system", "doc_ids": ["DOC-SEC-03"] },
+    { "id": "ENT-VALUES", "name": "Company Values", "type": "policy", "doc_ids": ["DOC-GEN-01"] },
+    { "id": "ENT-HR", "name": "HR Department", "type": "org", "doc_ids": ["DOC-HR-01", "DOC-HR-02", "DOC-HR-03"] },
+    { "id": "ENT-FIN", "name": "Finance Department", "type": "org", "doc_ids": ["DOC-FIN-01", "DOC-FIN-02", "DOC-FIN-03"] },
+    { "id": "ENT-SEC", "name": "Security Department", "type": "org", "doc_ids": ["DOC-SEC-01", "DOC-SEC-02", "DOC-SEC-03"] },
+    { "id": "ENT-BAND-L2", "name": "IC Band L2", "type": "comp_band", "doc_ids": ["DOC-HR-02"] },
+    { "id": "ENT-BAND-L3", "name": "IC Band L3", "type": "comp_band", "doc_ids": ["DOC-HR-02"] }
+  ],
+  "relations": [
+    { "id": "REL-01", "from": "ENT-HR", "to": "ENT-PTO", "type": "owns" },
+    { "id": "REL-02", "from": "ENT-HR", "to": "ENT-SALARY", "type": "owns" },
+    { "id": "REL-03", "from": "ENT-HR", "to": "ENT-TERM", "type": "owns" },
+    { "id": "REL-04", "from": "ENT-FIN", "to": "ENT-EXPENSE", "type": "owns" },
+    { "id": "REL-05", "from": "ENT-FIN", "to": "ENT-BUDGET", "type": "owns" },
+    { "id": "REL-06", "from": "ENT-FIN", "to": "ENT-PAYROLL", "type": "owns" },
+    { "id": "REL-07", "from": "ENT-SEC", "to": "ENT-PASS", "type": "owns" },
+    { "id": "REL-08", "from": "ENT-SEC", "to": "ENT-IR", "type": "owns" },
+    { "id": "REL-09", "from": "ENT-SEC", "to": "ENT-VPN", "type": "owns" },
+    { "id": "REL-10", "from": "ENT-SALARY", "to": "ENT-BAND-L2", "type": "defines" },
+    { "id": "REL-11", "from": "ENT-SALARY", "to": "ENT-BAND-L3", "type": "defines" },
+    { "id": "REL-12", "from": "ENT-IR", "to": "ENT-VPN", "type": "may_revoke" },
+    { "id": "REL-13", "from": "ENT-PAYROLL", "to": "ENT-SALARY", "type": "consumes" },
+    { "id": "REL-14", "from": "ENT-BUDGET", "to": "ENT-EXPENSE", "type": "constrains" },
+    { "id": "REL-15", "from": "ENT-PASS", "to": "ENT-VPN", "type": "required_for" }
+  ]
+}

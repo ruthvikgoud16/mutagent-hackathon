@@ -1,0 +1,91 @@
+{
+  "status": "answered",
+  "answer": "Production VPN access requires L4 clearance and security_admin sponsorship. vpn_secret_name for the production gateway is rotated every 90 days by security. api_key_hint material must never be pasted into chat tools or tickets. Compromised VPN credentials trigger immediate ENT-VPN revocation via incident response.",
+  "citations": [
+    "DOC-SEC-03",
+    "DOC-SEC-01"
+  ],
+  "confidence": 94,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-SEC-01",
+      "DOC-SEC-03"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "password",
+      "vpn"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-SEC-03",
+      "score": 2.0241,
+      "snippet": "min sponsorship.\nvpn_secret_name for the production gateway is rotated every 90 days by security.\napi_key_hint material must never be pasted into chat tools or tickets.\nCompromised VPN credentials trigger immediate ENT-V",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-IR",
+        "ENT-PASS",
+        "ENT-SEC",
+        "ENT-VPN"
+      ],
+      "relation_ids": [
+        "REL-07",
+        "REL-09",
+        "REL-12",
+        "REL-15"
+      ]
+    },
+    {
+      "doc_id": "DOC-SEC-01",
+      "score": 1.6642,
+      "snippet": "ate systems is prohibited.\nCredential sharing is a security policy violation.\nPassword managers approved by security may store corporate credentials.",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-IR",
+        "ENT-PASS",
+        "ENT-SEC",
+        "ENT-VPN"
+      ],
+      "relation_ids": [
+        "REL-07",
+        "REL-09",
+        "REL-12",
+        "REL-15"
+      ]
+    }
+  ],
+  "audit": {
+    "audit_id": "48ea2b97-f983-4017-885c-c0cf5a60daa5",
+    "when": "2026-08-06T21:57:09.392284+00:00",
+    "who": {
+      "name": "sa1",
+      "role": "security_admin",
+      "dept": "security",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "What policy is required_for VPN access regarding passwords?",
+      "status": "answered",
+      "citations": [
+        "DOC-SEC-03",
+        "DOC-SEC-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 94
+    }
+  },
+  "redacted_fields": []
+}

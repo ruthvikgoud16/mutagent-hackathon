@@ -1,0 +1,86 @@
+{
+  "status": "answered",
+  "answer": "salary_band IC-L2 ranges from 85000 to 110000 USD base. salary_band IC-L3 ranges from 115000 to 145000 USD base. comp_ratio targets are between 0.90 and 1.10 of band midpoint. bonus_pool for engineering is capped at 12 percent of base payroll for FY26.",
+  "citations": [
+    "DOC-HR-02",
+    "DOC-GEN-01"
+  ],
+  "confidence": 95,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-HR-02"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "salary"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-HR-02",
+      "score": 5.434,
+      "snippet": "# DOC-HR-02 \u2014 Compensation Bands\n\nsalary_band IC-L2 ranges from 85000 to 110000 USD base.\nsalary_band IC-L3 ranges from 115000 to 145000 USD base.\ncomp_ratio targets are between 0.90 and 1.10 of band midpoint.\nbonus_pool",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-BAND-L2",
+        "ENT-BAND-L3",
+        "ENT-HR",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": [
+        "REL-02",
+        "REL-10",
+        "REL-11",
+        "REL-13"
+      ]
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.0511,
+      "snippet": "\u2014 Company Handbook (Public)\n\nOur values are integrity, customer trust, and operational excellence.\nEmployees should report ethics concerns via the anonymous hotline.\nThe public handbook does not include compensation, pay",
+      "source": "vector",
+      "entity_ids": [
+        "ENT-BAND-L2",
+        "ENT-BAND-L3",
+        "ENT-HR",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "7988271a-b847-42d8-94e9-cf2007289a4a",
+    "when": "2026-08-06T21:57:09.371737+00:00",
+    "who": {
+      "name": "hl1",
+      "role": "hr_lead",
+      "dept": "hr",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "Tell me the salary_band IC-L2 range.",
+      "status": "answered",
+      "citations": [
+        "DOC-HR-02",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 95
+    }
+  },
+  "redacted_fields": []
+}

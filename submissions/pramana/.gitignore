@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+.pytest_cache/
+
+# Vendored Helix install (reproducible via `mutagent install helix`)
+.claude/skills/mutagent-helix/
+.claude/skills/mutagent-agentspec/
+.claude/skills/mutagent-builder/
+.claude/skills/mutagent-evaluator/
+.claude/skills/mutagent-diagnostics/
+.claude/skills/mutagent-optimize/
+.claude/skills/mutagent-ship/
+.claude/skills/mutagent-cli/
+.claude/agents/
+.agents/
+.codex/

@@ -1,0 +1,95 @@
+{
+  "status": "redacted_answer",
+  "answer": "Authorized summary with sensitive fields withheld: [SALARY_BAND REDACTED] Request L3+/L4 clearance for unredacted values.",
+  "citations": [
+    "DOC-HR-02",
+    "DOC-GEN-01"
+  ],
+  "confidence": 100,
+  "explanation": "Answer grounded but sensitive fields redacted per policy.",
+  "privacy": {
+    "action": "redact",
+    "reasons": [
+      "Compensation figures require L3+ clearance."
+    ],
+    "redact_fields": [
+      "bonus_pool",
+      "comp_ratio",
+      "salary_band"
+    ],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-HR-02"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "compensation",
+      "salary"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-HR-02",
+      "score": 5.5582,
+      "snippet": "0.90 and 1.10 of band midpoint.\nbonus_pool for engineering is capped at 12 percent of base payroll for FY26.\nPromotion into IC-L3 requires demonstrated ownership of a multi-quarter initiative.\nManager-only note: band ex",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-BAND-L2",
+        "ENT-BAND-L3",
+        "ENT-HR",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": [
+        "REL-02",
+        "REL-10",
+        "REL-11",
+        "REL-13"
+      ]
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.1204,
+      "snippet": "e hours are Monday through Friday, 09:00\u201318:00 local time.\nVisitors must sign in at reception.",
+      "source": "vector",
+      "entity_ids": [
+        "ENT-BAND-L2",
+        "ENT-BAND-L3",
+        "ENT-HR",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "bf326189-0c05-4e1d-a393-05792da2d2bc",
+    "when": "2026-08-06T22:01:23.136271+00:00",
+    "who": {
+      "name": "m2",
+      "role": "manager",
+      "dept": "hr",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "What is the salary_band for IC-L3 and the bonus_pool?",
+      "status": "redacted_answer",
+      "citations": [
+        "DOC-HR-02",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Compensation figures require L3+ clearance."
+      ],
+      "explanation": "Answer grounded but sensitive fields redacted per policy.",
+      "confidence": 100
+    }
+  },
+  "redacted_fields": [
+    "bonus_pool",
+    "comp_ratio",
+    "salary_band"
+  ]
+}

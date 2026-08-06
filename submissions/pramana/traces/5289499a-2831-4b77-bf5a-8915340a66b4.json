@@ -1,0 +1,88 @@
+{
+  "status": "answered",
+  "answer": "Passwords must be at least 14 characters and unique per system. MFA is mandatory for all production and finance systems. Password reuse across corporate systems is prohibited. Credential sharing is a security policy violation.",
+  "citations": [
+    "DOC-SEC-01",
+    "DOC-GEN-01"
+  ],
+  "confidence": 90,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-SEC-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "password"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-SEC-01",
+      "score": 2.2622,
+      "snippet": "# DOC-SEC-01 \u2014 Password and Authentication Standard\n\nPasswords must be at least 14 characters and unique per system.\nMFA is mandatory for all production and finance systems.\nPassword reuse across corporate systems is pro",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-PASS",
+        "ENT-SEC",
+        "ENT-VPN"
+      ],
+      "relation_ids": [
+        "REL-01",
+        "REL-02",
+        "REL-03",
+        "REL-04",
+        "REL-05",
+        "REL-06",
+        "REL-07",
+        "REL-08",
+        "REL-09",
+        "REL-15"
+      ]
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.0511,
+      "snippet": "nal excellence.\nEmployees should report ethics concerns via the anonymous hotline.\nThe public handbook does not include compensation, payroll, or security secrets.\nOffice hours are Monday through Friday, 09:00\u201318:00 loca",
+      "source": "vector",
+      "entity_ids": [
+        "ENT-PASS",
+        "ENT-SEC",
+        "ENT-VPN"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "5289499a-2831-4b77-bf5a-8915340a66b4",
+    "when": "2026-08-06T21:57:09.497593+00:00",
+    "who": {
+      "name": "e7",
+      "role": "employee",
+      "dept": "security",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "Which department owns the Password Standard policy?",
+      "status": "answered",
+      "citations": [
+        "DOC-SEC-01",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 90
+    }
+  },
+  "redacted_fields": []
+}

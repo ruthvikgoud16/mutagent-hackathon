@@ -1,0 +1,15 @@
+{
+  "platform": "local-ndjson",
+  "agentId": "pramana",
+  "count": 30,
+  "path": "traces/helix/pramana-runs.jsonl",
+  "exportedAt": "2026-08-06T22:01:23.058493+00:00",
+  "schema": {
+    "required": [
+      "id",
+      "messages",
+      "startTime"
+    ],
+    "notes": "Helix local JSONL escape hatch \u2014 see docs.mutagent.io/helix/traces"
+  }
+}

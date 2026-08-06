@@ -1,0 +1,96 @@
+{
+  "status": "answered",
+  "answer": "FY26 R&D budget is 42.5 million USD. FY26 G&A budget is 18.2 million USD. Hiring freeze remains for non-customer-facing roles through Q2. MFA is mandatory for all production and finance systems.",
+  "citations": [
+    "DOC-FIN-02",
+    "DOC-SEC-01",
+    "DOC-FIN-01",
+    "DOC-HR-01"
+  ],
+  "confidence": 83,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Cross-department access blocked for confidential/restricted docs."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-FIN-01",
+      "DOC-FIN-02",
+      "DOC-FIN-03",
+      "DOC-GEN-01",
+      "DOC-HR-01",
+      "DOC-SEC-01"
+    ],
+    "blocked_doc_ids": [
+      "DOC-HR-02",
+      "DOC-HR-03",
+      "DOC-SEC-02",
+      "DOC-SEC-03"
+    ],
+    "matched_topics": []
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-FIN-02",
+      "score": 0.3421,
+      "snippet": "OC-FIN-02 \u2014 FY26 Operating Budget Snapshot\n\nFY26 R&D budget is 42.5 million USD.\nFY26 G&A budget is 18.2 million USD.\nQ3 forecast assumes 8 percent sequential revenue growth.\nHiring freeze remains for non-customer-facing",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-SEC-01",
+      "score": 0.1243,
+      "snippet": "s must be at least 14 characters and unique per system.\nMFA is mandatory for all production and finance systems.\nPassword reuse across corporate systems is prohibited.\nCredential sharing is a security policy violation.\nP",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-FIN-01",
+      "score": 0.0586,
+      "snippet": "n the next biweekly payroll after finance approval.\nAlcohol is not reimbursable except at company-hosted customer events with pre-approval.\nCardholders must submit expenses within 30 days of purchase.",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-HR-01",
+      "score": 0.055,
+      "snippet": "th manager notification within 4 hours of start.\nSick leave is tracked separately and is not deducted from the 18-day PTO bank.",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "a4b0f517-e5fd-4af9-8d7f-5b2b1704326b",
+    "when": "2026-08-06T21:57:09.408811+00:00",
+    "who": {
+      "name": "fl4",
+      "role": "finance_lead",
+      "dept": "finance",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "Is there a hiring freeze for non-customer-facing roles?",
+      "status": "answered",
+      "citations": [
+        "DOC-FIN-02",
+        "DOC-SEC-01",
+        "DOC-FIN-01",
+        "DOC-HR-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Cross-department access blocked for confidential/restricted docs."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 83
+    }
+  },
+  "redacted_fields": []
+}

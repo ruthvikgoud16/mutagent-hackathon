@@ -1,0 +1,64 @@
+{
+  "status": "answered",
+  "answer": "Employees accrue 18 days of PTO per calendar year, prorated for mid-year hires. PTO requests require manager approval at least 5 business days in advance for absences longer than 2 days. Unused PTO does not roll over beyond 5 days into the next year. Emergency leave may be granted same-day with manager notification within 4 hours of start.",
+  "citations": [
+    "DOC-HR-01"
+  ],
+  "confidence": 88,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-HR-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "pto"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-HR-01",
+      "score": 1.1506,
+      "snippet": "5 business days in advance for absences longer than 2 days.\nUnused PTO does not roll over beyond 5 days into the next year.\nEmergency leave may be granted same-day with manager notification within 4 hours of start.\nSick",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-HR",
+        "ENT-PTO"
+      ],
+      "relation_ids": [
+        "REL-01"
+      ]
+    }
+  ],
+  "audit": {
+    "audit_id": "b56b1c12-7eb4-4b2e-b81e-febf54018f00",
+    "when": "2026-08-06T22:01:23.157141+00:00",
+    "who": {
+      "name": "e8",
+      "role": "employee",
+      "dept": "engineering",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "How much unused PTO can roll over?",
+      "status": "answered",
+      "citations": [
+        "DOC-HR-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 88
+    }
+  },
+  "redacted_fields": []
+}

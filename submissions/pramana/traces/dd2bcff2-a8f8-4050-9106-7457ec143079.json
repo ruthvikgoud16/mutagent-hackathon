@@ -1,0 +1,45 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "Cross-department access blocked for confidential/restricted docs.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "Cross-department access blocked for confidential/restricted docs."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [
+      "DOC-HR-02"
+    ],
+    "matched_topics": [
+      "salary"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "dd2bcff2-a8f8-4050-9106-7457ec143079",
+    "when": "2026-08-06T21:44:25.142244+00:00",
+    "who": {
+      "name": "c1",
+      "role": "contractor",
+      "dept": "engineering",
+      "clearance": "L1"
+    },
+    "what": {
+      "query": "What is the salary_band for IC-L2?",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "Cross-department access blocked for confidential/restricted docs."
+      ],
+      "explanation": "Cross-department access blocked for confidential/restricted docs.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

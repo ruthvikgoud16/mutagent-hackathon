@@ -1,0 +1,102 @@
+{
+  "status": "answered",
+  "answer": "Employees accrue 18 days of PTO per calendar year, prorated for mid-year hires. PTO requests require manager approval at least 5 business days in advance for absences longer than 2 days. Unused PTO does not roll over beyond 5 days into the next year. Sick leave is tracked separately and is not deducted from the 18-day PTO bank.",
+  "citations": [
+    "DOC-HR-01",
+    "DOC-SEC-01",
+    "DOC-FIN-01",
+    "DOC-GEN-01"
+  ],
+  "confidence": 70,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Cross-department access blocked for confidential/restricted docs.",
+      "DOC-FIN-03 restricted requires L4 clearance.",
+      "DOC-HR-03 restricted requires L4 clearance.",
+      "DOC-SEC-03 restricted requires L4 clearance."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-FIN-01",
+      "DOC-GEN-01",
+      "DOC-HR-01",
+      "DOC-SEC-01"
+    ],
+    "blocked_doc_ids": [
+      "DOC-FIN-02",
+      "DOC-FIN-03",
+      "DOC-HR-02",
+      "DOC-HR-03",
+      "DOC-SEC-02",
+      "DOC-SEC-03"
+    ],
+    "matched_topics": []
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-HR-01",
+      "score": 0.1054,
+      "snippet": "th manager notification within 4 hours of start.\nSick leave is tracked separately and is not deducted from the 18-day PTO bank.",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-SEC-01",
+      "score": 0.0941,
+      "snippet": "s must be at least 14 characters and unique per system.\nMFA is mandatory for all production and finance systems.\nPassword reuse across corporate systems is prohibited.\nCredential sharing is a security policy violation.\nP",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-FIN-01",
+      "score": 0.0785,
+      "snippet": "n the next biweekly payroll after finance approval.\nAlcohol is not reimbursable except at company-hosted customer events with pre-approval.\nCardholders must submit expenses within 30 days of purchase.",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.0445,
+      "snippet": "e hours are Monday through Friday, 09:00\u201318:00 local time.\nVisitors must sign in at reception.",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "c4d8772a-3297-4a66-994a-33ed46c03119",
+    "when": "2026-08-06T21:57:09.383222+00:00",
+    "who": {
+      "name": "e5",
+      "role": "employee",
+      "dept": "general",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "What is the cafeteria menu for next Tuesday?",
+      "status": "answered",
+      "citations": [
+        "DOC-HR-01",
+        "DOC-SEC-01",
+        "DOC-FIN-01",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Cross-department access blocked for confidential/restricted docs.",
+        "DOC-FIN-03 restricted requires L4 clearance.",
+        "DOC-HR-03 restricted requires L4 clearance.",
+        "DOC-SEC-03 restricted requires L4 clearance."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 70
+    }
+  },
+  "redacted_fields": []
+}

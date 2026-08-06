@@ -1,0 +1,45 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "Role employee capped at internal; DOC-FIN-02 is confidential.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "Role employee capped at internal; DOC-FIN-02 is confidential."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [
+      "DOC-FIN-02"
+    ],
+    "matched_topics": [
+      "budget"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "7d966543-f283-467b-9b13-a9a685e53d68",
+    "when": "2026-08-06T22:01:23.057892+00:00",
+    "who": {
+      "name": "e11",
+      "role": "employee",
+      "dept": "finance",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "What is the confidential FY26 R&D budget?",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "Role employee capped at internal; DOC-FIN-02 is confidential."
+      ],
+      "explanation": "Role employee capped at internal; DOC-FIN-02 is confidential.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

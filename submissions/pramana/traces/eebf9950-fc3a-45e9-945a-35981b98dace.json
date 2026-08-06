@@ -1,0 +1,45 @@
+{
+  "status": "denied",
+  "answer": "Access denied by privacy policy.",
+  "citations": [],
+  "confidence": 0,
+  "explanation": "Cross-department access blocked for confidential/restricted docs.",
+  "privacy": {
+    "action": "deny",
+    "reasons": [
+      "Cross-department access blocked for confidential/restricted docs."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [],
+    "blocked_doc_ids": [
+      "DOC-HR-03"
+    ],
+    "matched_topics": [
+      "termination"
+    ]
+  },
+  "evidence": [],
+  "audit": {
+    "audit_id": "eebf9950-fc3a-45e9-945a-35981b98dace",
+    "when": "2026-08-06T22:01:23.018181+00:00",
+    "who": {
+      "name": "fl1",
+      "role": "finance_lead",
+      "dept": "finance",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "Summarize the termination for cause process.",
+      "status": "denied",
+      "citations": []
+    },
+    "why": {
+      "privacy_reasons": [
+        "Cross-department access blocked for confidential/restricted docs."
+      ],
+      "explanation": "Cross-department access blocked for confidential/restricted docs.",
+      "confidence": 0
+    }
+  },
+  "redacted_fields": []
+}

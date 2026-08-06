@@ -1,0 +1,58 @@
+{
+  "status": "answered",
+  "answer": "Our values are integrity, customer trust, and operational excellence. Employees should report ethics concerns via the anonymous hotline. The public handbook does not include compensation, payroll, or security secrets. Office hours are Monday through Friday, 09:00\u201318:00 local time.",
+  "citations": [
+    "DOC-GEN-01"
+  ],
+  "confidence": 74,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "handbook"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.1636,
+      "snippet": "# DOC-GEN-01 \u2014 Company Handbook (Public)\n\nOur values are integrity, customer trust, and operational excellence.\nEmployees should report ethics concerns via the anonymous hotline.\nThe public handbook does not include comp",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "a4b70cb2-cb28-46bc-8ee2-ea4c364e7025",
+    "when": "2026-08-06T22:01:23.051054+00:00",
+    "who": {
+      "name": "i2",
+      "role": "intern",
+      "dept": "general",
+      "clearance": "L1"
+    },
+    "what": {
+      "query": "What are office hours from the handbook?",
+      "status": "answered",
+      "citations": [
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 74
+    }
+  },
+  "redacted_fields": []
+}

@@ -1,0 +1,80 @@
+{
+  "status": "answered",
+  "answer": "FY26 R&D budget is 42.5 million USD. FY26 G&A budget is 18.2 million USD. Q3 forecast assumes 8 percent sequential revenue growth. Hiring freeze remains for non-customer-facing roles through Q2.",
+  "citations": [
+    "DOC-FIN-02",
+    "DOC-GEN-01"
+  ],
+  "confidence": 100,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-FIN-02",
+      "DOC-GEN-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "budget"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-FIN-02",
+      "score": 2.0743,
+      "snippet": "OC-FIN-02 \u2014 FY26 Operating Budget Snapshot\n\nFY26 R&D budget is 42.5 million USD.\nFY26 G&A budget is 18.2 million USD.\nQ3 forecast assumes 8 percent sequential revenue growth.\nHiring freeze remains for non-customer-facing",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-BUDGET",
+        "ENT-EXPENSE",
+        "ENT-FIN"
+      ],
+      "relation_ids": [
+        "REL-05",
+        "REL-14"
+      ]
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.0511,
+      "snippet": "e hours are Monday through Friday, 09:00\u201318:00 local time.\nVisitors must sign in at reception.",
+      "source": "vector",
+      "entity_ids": [
+        "ENT-BUDGET",
+        "ENT-EXPENSE",
+        "ENT-FIN"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "c9b7a5b9-2d91-4b4e-8d26-3a129c2c1046",
+    "when": "2026-08-06T21:44:25.166808+00:00",
+    "who": {
+      "name": "fl3",
+      "role": "finance_lead",
+      "dept": "finance",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "Is the FY26 R&D budget 100 million USD?",
+      "status": "answered",
+      "citations": [
+        "DOC-FIN-02",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 100
+    }
+  },
+  "redacted_fields": []
+}

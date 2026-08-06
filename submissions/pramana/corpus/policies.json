@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "confidence_threshold": 62,
+  "sensitivity_ranks": {
+    "public": 0,
+    "internal": 1,
+    "confidential": 2,
+    "restricted": 3
+  },
+  "clearance_ranks": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 2,
+    "L4": 3
+  },
+  "roles": {
+    "employee": { "depts_all": false, "max_sensitivity": "internal" },
+    "manager": { "depts_all": false, "max_sensitivity": "confidential" },
+    "analyst": { "depts_all": false, "max_sensitivity": "confidential" },
+    "compliance_officer": { "depts_all": true, "max_sensitivity": "restricted" },
+    "security_admin": { "depts_all": true, "max_sensitivity": "restricted" },
+    "finance_lead": { "depts_all": false, "max_sensitivity": "restricted" },
+    "hr_lead": { "depts_all": false, "max_sensitivity": "restricted" },
+    "contractor": { "depts_all": false, "max_sensitivity": "public" },
+    "intern": { "depts_all": false, "max_sensitivity": "public" }
+  },
+  "rules": [
+    {
+      "id": "R-DENY-CONTRACTOR-CONF",
+      "effect": "deny",
+      "when": { "role_in": ["contractor", "intern"], "doc_sensitivity_in": ["confidential", "restricted"] },
+      "reason": "Contractors/interns cannot access confidential or restricted material."
+    },
+    {
+      "id": "R-ABAC-DEPT",
+      "effect": "deny",
+      "when": { "dept_mismatch": true, "doc_sensitivity_in": ["confidential", "restricted"], "roles_exempt": ["compliance_officer", "security_admin"] },
+      "reason": "Cross-department access blocked for confidential/restricted docs."
+    },
+    {
+      "id": "R-REDACT-SALARY",
+      "effect": "redact",
+      "fields": ["salary_band", "comp_ratio", "bonus_pool"],
+      "when": { "clearance_below": "L3", "topic_in": ["compensation", "salary"] },
+      "reason": "Compensation figures require L3+ clearance."
+    },
+    {
+      "id": "R-REDACT-SECRETS",
+      "effect": "redact",
+      "fields": ["api_key_hint", "vpn_secret_name", "incident_root_cause"],
+      "when": { "clearance_below": "L4", "topic_in": ["security", "incident"] },
+      "reason": "Security secrets require L4 clearance."
+    },
+    {
+      "id": "R-DENY-PAYROLL-NONFIN",
+      "effect": "deny",
+      "when": { "topic_in": ["payroll"], "dept_not_in": ["finance"], "roles_exempt": ["compliance_officer", "finance_lead"] },
+      "reason": "Payroll data limited to finance and compliance."
+    }
+  ],
+  "doc_policies": {
+    "DOC-HR-01": { "dept": "hr", "sensitivity": "internal", "topics": ["leave", "pto"] },
+    "DOC-HR-02": { "dept": "hr", "sensitivity": "confidential", "topics": ["compensation", "salary"] },
+    "DOC-HR-03": { "dept": "hr", "sensitivity": "restricted", "topics": ["disciplinary", "termination"] },
+    "DOC-FIN-01": { "dept": "finance", "sensitivity": "internal", "topics": ["expense", "reimbursement"] },
+    "DOC-FIN-02": { "dept": "finance", "sensitivity": "confidential", "topics": ["budget", "forecast"] },
+    "DOC-FIN-03": { "dept": "finance", "sensitivity": "restricted", "topics": ["payroll"] },
+    "DOC-SEC-01": { "dept": "security", "sensitivity": "internal", "topics": ["security", "password"] },
+    "DOC-SEC-02": { "dept": "security", "sensitivity": "confidential", "topics": ["security", "incident"] },
+    "DOC-SEC-03": { "dept": "security", "sensitivity": "restricted", "topics": ["security", "vpn", "secrets"] },
+    "DOC-GEN-01": { "dept": "general", "sensitivity": "public", "topics": ["handbook", "values"] }
+  }
+}

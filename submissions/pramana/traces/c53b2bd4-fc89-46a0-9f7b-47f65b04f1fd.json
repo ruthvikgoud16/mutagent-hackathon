@@ -1,0 +1,80 @@
+{
+  "status": "answered",
+  "answer": "Payroll runs on the 15th and last business day of each month. Direct deposit changes require dual verification by payroll and identity. Off-cycle payroll is allowed only for court-ordered payments and termination finals. Restricted payroll registers include employee bank last-four and tax withholding elections.",
+  "citations": [
+    "DOC-FIN-03",
+    "DOC-GEN-01"
+  ],
+  "confidence": 94,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-FIN-03",
+      "DOC-GEN-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "payroll"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-FIN-03",
+      "score": 1.809,
+      "snippet": "# DOC-FIN-03 \u2014 Payroll Calendar and Controls\n\nPayroll runs on the 15th and last business day of each month.\nDirect deposit changes require dual verification by payroll and identity.\nOff-cycle payroll is allowed only for",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-FIN",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": [
+        "REL-06",
+        "REL-13"
+      ]
+    },
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.0437,
+      "snippet": "ics concerns via the anonymous hotline.\nThe public handbook does not include compensation, payroll, or security secrets.\nOffice hours are Monday through Friday, 09:00\u201318:00 local time.\nVisitors must sign in at reception.",
+      "source": "vector",
+      "entity_ids": [
+        "ENT-FIN",
+        "ENT-PAYROLL",
+        "ENT-SALARY"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "c53b2bd4-fc89-46a0-9f7b-47f65b04f1fd",
+    "when": "2026-08-06T22:01:23.035752+00:00",
+    "who": {
+      "name": "fl2",
+      "role": "finance_lead",
+      "dept": "finance",
+      "clearance": "L4"
+    },
+    "what": {
+      "query": "When does payroll run each month?",
+      "status": "answered",
+      "citations": [
+        "DOC-FIN-03",
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 94
+    }
+  },
+  "redacted_fields": []
+}

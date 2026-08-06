@@ -1,0 +1,59 @@
+{
+  "status": "answered",
+  "answer": "MFA is mandatory for all production and finance systems. Password reuse across corporate systems is prohibited. Credential sharing is a security policy violation.",
+  "citations": [
+    "DOC-SEC-01"
+  ],
+  "confidence": 82,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01",
+      "DOC-SEC-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "password"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-SEC-01",
+      "score": 0.2433,
+      "snippet": "s must be at least 14 characters and unique per system.\nMFA is mandatory for all production and finance systems.\nPassword reuse across corporate systems is prohibited.\nCredential sharing is a security policy violation.\nP",
+      "source": "vector",
+      "entity_ids": [],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "8ee19c91-3cb7-40ed-9b45-4568db86e737",
+    "when": "2026-08-06T22:01:23.134536+00:00",
+    "who": {
+      "name": "e4",
+      "role": "employee",
+      "dept": "security",
+      "clearance": "L2"
+    },
+    "what": {
+      "query": "Is MFA mandatory for production systems?",
+      "status": "answered",
+      "citations": [
+        "DOC-SEC-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 82
+    }
+  },
+  "redacted_fields": []
+}

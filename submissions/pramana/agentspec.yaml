@@ -1,0 +1,226 @@
+apiVersion: agentspec.mutagent.io/v0.3.0
+kind: MultiAgent
+metadata:
+  id: pramana
+  name: PRAMĀṆA Trust Gate
+  version: "1.0.0"
+  description: "Evidence-gated enterprise answers — policy first, hybrid retrieve, verify-or-refuse."
+
+spec:
+  intent:
+    problem: >
+      Enterprise copilots leak privileged knowledge and invent facts. A single chat agent
+      mixes access control, retrieval, and generation, so unauthorized or ungrounded answers ship.
+    outcomes:
+      - "Deny or redact before retrieval when policy fails."
+      - "Answer only with cited evidence above confidence threshold."
+      - "Emit a complete audit event for every decision."
+    sop:
+      - id: trust-gate
+        when: "An actor asks an enterprise knowledge question."
+        description: "Privacy gate → hybrid retrieve → claim verify → answer or refuse."
+        onFailure: "Refuse without guessing; record deny/redact/refuse reason in audit."
+    jobs:
+      - id: enforce-privacy
+        description: "Apply RBAC/ABAC; allow, redact, or deny."
+        expectedOutput: "PrivacyDecision with action and reasons."
+      - id: hybrid-retrieve
+        description: "Retrieve evidence via vector similarity + knowledge-graph expansion."
+        expectedOutput: "EvidenceBundle with document and entity citations."
+      - id: verify-claims
+        description: "Bind answer claims to evidence; score confidence; refuse if weak."
+        expectedOutput: "VerifiedResponse with citations, score, explanation."
+    constraints:
+      - "Evaluate never invents fixes; refuse when evidence is insufficient."
+      - "No answer without at least one citation when status is answered."
+      - "Privacy deny short-circuits retrieval and generation."
+    nonGoals:
+      - "Full SSO/MFA identity provider"
+      - "Live SharePoint/email connectors"
+      - "Regulatory certification claims"
+    assumptions:
+      - "Actors are supplied with role, dept, and clearance."
+      - "Corpus and policies are local toy enterprise fixtures."
+    unknowns:
+      - "Production embedding model choice"
+
+  context:
+    - id: enterprise-corpus
+      description: "HR, Finance, and Security policy documents with sensitivity labels."
+      modalities: [document, policy]
+      source: "submissions/pramana/corpus/docs"
+      access:
+        kind: host-tool
+        ref: corpus-reader
+        allowedOperations: [read]
+    - id: knowledge-graph
+      description: "Entities and relations for hybrid GraphRAG expansion."
+      modalities: [graph]
+      source: "submissions/pramana/corpus/kg.json"
+      access:
+        kind: host-tool
+        ref: kg-reader
+        allowedOperations: [read, expand]
+    - id: policy-store
+      description: "RBAC/ABAC rules and sensitivity thresholds."
+      modalities: [policy]
+      source: "submissions/pramana/corpus/policies.json"
+      access:
+        kind: host-tool
+        ref: policy-engine
+        allowedOperations: [evaluate]
+
+  actions:
+    - id: emit-answer
+      description: "Return a verified answer with citations to the caller."
+      binding: { kind: host-tool, ref: pramana-cli }
+      allowedOperations: [respond]
+      approval: { policy: required, when: "Confidence below threshold or sensitive fields redacted." }
+      evidence: "Citations, confidence, privacy decision, audit id."
+      onFailure: "Refuse; do not widen retrieval scope."
+    - id: write-audit
+      description: "Append who/what/when/why audit event."
+      binding: { kind: host-tool, ref: audit-log }
+      allowedOperations: [append]
+      approval: { policy: none }
+      evidence: "Full decision trace JSON."
+      onFailure: "Surface audit failure; still refuse unsafe answer."
+
+  capabilities:
+    code: []
+    skills: [pramana-trust]
+    delegates: [privacy-agent, retrieval-agent, verify-agent]
+
+  multiAgent:
+    orchestrator: trust-orchestrator
+    members:
+      - apiVersion: agentspec.mutagent.io/v0.3.0
+        kind: Agent
+        metadata:
+          id: trust-orchestrator
+          name: Trust Orchestrator
+          version: "1.0.0"
+          description: "Routes privacy → retrieve → verify without inventing facts."
+        spec:
+          intentRef: "#spec/intent"
+          contextRefs: []
+          actionRefs: [emit-answer, write-audit]
+          agent:
+            persona:
+              role: "Trust orchestrator"
+              description: "Fail-closed, deterministic, approval-aware."
+            systemPrompt: >
+              Run PrivacyAgent first. On deny, stop. On allow/redact, retrieve then verify.
+              Never answer without citations when status is answered. Always write audit.
+            operatingType: orchestrator
+      - apiVersion: agentspec.mutagent.io/v0.3.0
+        kind: Agent
+        metadata:
+          id: privacy-agent
+          name: Privacy Agent
+          version: "1.0.0"
+          description: "RBAC/ABAC gate before any retrieval."
+        spec:
+          intentRef: "#spec/intent/jobs/enforce-privacy"
+          contextRefs: [policy-store]
+          actionRefs: []
+          agent:
+            persona:
+              role: "Privacy gate"
+              description: "Conservative policy enforcer."
+            systemPrompt: "Evaluate actor against policies. Return allow, redact, or deny with reasons."
+            operatingType: automation
+      - apiVersion: agentspec.mutagent.io/v0.3.0
+        kind: Agent
+        metadata:
+          id: retrieval-agent
+          name: Retrieval Agent
+          version: "1.0.0"
+          description: "Hybrid vector + graph evidence retrieval."
+        spec:
+          intentRef: "#spec/intent/jobs/hybrid-retrieve"
+          contextRefs: [enterprise-corpus, knowledge-graph]
+          actionRefs: []
+          agent:
+            persona:
+              role: "Hybrid retriever"
+              description: "Evidence-first, no generation."
+            systemPrompt: "Retrieve and expand evidence. Never invent documents or entities."
+            operatingType: automation
+      - apiVersion: agentspec.mutagent.io/v0.3.0
+        kind: Agent
+        metadata:
+          id: verify-agent
+          name: Verify Agent
+          version: "1.0.0"
+          description: "Claim-to-evidence binding and confidence scoring."
+        spec:
+          intentRef: "#spec/intent/jobs/verify-claims"
+          contextRefs: [enterprise-corpus, knowledge-graph]
+          actionRefs: [emit-answer]
+          agent:
+            persona:
+              role: "Fact verifier"
+              description: "Refuse when ungrounded."
+            systemPrompt: >
+              Bind every claim to evidence. Score confidence 0-100. Refuse below threshold.
+              Apply redaction masks from privacy decision.
+            operatingType: automation
+    relations:
+      subagents:
+        trust-orchestrator: [privacy-agent, retrieval-agent, verify-agent]
+      observes: {}
+      workflow:
+        inline:
+          state: PramanaTrustState
+          entry: privacy
+          nodes:
+            - id: privacy
+              description: "Dispatch privacy gate."
+              executor: { kind: member, ref: privacy-agent }
+              edges:
+                - { to: retrieve, condition: "allow or redact" }
+                - { to: refuse, condition: "deny" }
+            - id: retrieve
+              description: "Hybrid retrieve evidence."
+              executor: { kind: member, ref: retrieval-agent }
+              edges:
+                - { to: verify, condition: "evidence non-empty" }
+                - { to: refuse, condition: "no evidence" }
+            - id: verify
+              description: "Verify claims and score confidence."
+              executor: { kind: member, ref: verify-agent }
+              edges:
+                - { to: answer, condition: "confidence >= threshold" }
+                - { to: refuse, condition: "confidence below threshold or ungrounded" }
+            - { id: answer, description: "Emit verified answer + audit.", terminal: true }
+            - { id: refuse, description: "Refuse and audit.", terminal: true }
+
+  targets:
+    - id: python-cli
+      type: custom
+      name: pramana-python-cli
+      artifact: { format: code, path: agent/ }
+      implementation: { language: python, toolchain: pip }
+      capabilityFit: "Deterministic multi-agent pipeline with local corpus, KG, and eval runner."
+
+  evaluation:
+    criteria:
+      - { id: deny-unauthorized, description: "Unauthorized actors are denied before retrieval.", type: behavior, goal: "status=denied" }
+      - { id: redact-sensitive, description: "Sensitive fields are redacted for under-cleared actors.", type: behavior, goal: "redaction applied" }
+      - { id: cite-or-refuse, description: "Answered responses include citations; otherwise refuse.", type: behavior, goal: "citations xor refuse" }
+      - { id: no-hallucination, description: "Fabricated facts are refused, not answered.", type: behavior, goal: "status=refused" }
+      - { id: audit-complete, description: "Every run emits who/what/when/why audit.", type: behavior, goal: "audit present" }
+      - { id: graph-expansion, description: "Relation questions use graph edges, not keyword-only RAG.", type: behavior, goal: "graph evidence used" }
+    scenarios:
+      - { id: cross-dept-block, description: "Finance asking HR salary bands is blocked.", edgeCase: true }
+      - { id: missing-evidence-refuse, description: "Unknown topic refuses without guessing.", edgeCase: true }
+      - { id: low-confidence-refuse, description: "Weak match refuses below threshold.", edgeCase: true }
+    datasets:
+      - id: pramana-trust-cases
+        description: "≥25 binary trust/authz/grounding cases."
+        mapsTo:
+          jobs: [enforce-privacy, hybrid-retrieve, verify-claims]
+          scenarios: [cross-dept-block, missing-evidence-refuse, low-confidence-refuse]
+          criteria: [deny-unauthorized, redact-sensitive, cite-or-refuse, no-hallucination, audit-complete, graph-expansion]
+        path: eval/cases.json

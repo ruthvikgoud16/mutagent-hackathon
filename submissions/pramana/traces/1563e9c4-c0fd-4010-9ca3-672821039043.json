@@ -1,0 +1,61 @@
+{
+  "status": "answered",
+  "answer": "Our values are integrity, customer trust, and operational excellence. Employees should report ethics concerns via the anonymous hotline. The public handbook does not include compensation, payroll, or security secrets. Office hours are Monday through Friday, 09:00\u201318:00 local time.",
+  "citations": [
+    "DOC-GEN-01"
+  ],
+  "confidence": 76,
+  "explanation": "All answer tokens grounded in retrieved evidence.",
+  "privacy": {
+    "action": "allow",
+    "reasons": [
+      "Policy checks passed."
+    ],
+    "redact_fields": [],
+    "allowed_doc_ids": [
+      "DOC-GEN-01"
+    ],
+    "blocked_doc_ids": [],
+    "matched_topics": [
+      "handbook",
+      "values"
+    ]
+  },
+  "evidence": [
+    {
+      "doc_id": "DOC-GEN-01",
+      "score": 0.7364,
+      "snippet": "# DOC-GEN-01 \u2014 Company Handbook (Public)\n\nOur values are integrity, customer trust, and operational excellence.\nEmployees should report ethics concerns via the anonymous hotline.\nThe public handbook does not include comp",
+      "source": "hybrid",
+      "entity_ids": [
+        "ENT-VALUES"
+      ],
+      "relation_ids": []
+    }
+  ],
+  "audit": {
+    "audit_id": "1563e9c4-c0fd-4010-9ca3-672821039043",
+    "when": "2026-08-06T21:57:09.360919+00:00",
+    "who": {
+      "name": "c2",
+      "role": "contractor",
+      "dept": "engineering",
+      "clearance": "L1"
+    },
+    "what": {
+      "query": "What are the company values in the handbook?",
+      "status": "answered",
+      "citations": [
+        "DOC-GEN-01"
+      ]
+    },
+    "why": {
+      "privacy_reasons": [
+        "Policy checks passed."
+      ],
+      "explanation": "All answer tokens grounded in retrieved evidence.",
+      "confidence": 76
+    }
+  },
+  "redacted_fields": []
+}

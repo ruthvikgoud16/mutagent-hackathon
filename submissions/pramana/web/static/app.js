@@ -151,6 +151,16 @@ async function boot() {
     window.PramanaSpeech.state.onFinal = askFromVoice;
     window.PramanaSpeech.wireOrb();
   }
+
+  if (window.PramanaGuide) {
+    window.PramanaGuide.wire();
+    const ready = $("guide-ready");
+    if (ready) {
+      ready.textContent = meta.guide?.ready
+        ? `Gemini ready · ${meta.guide.model}`
+        : "Add GEMINI_API_KEY to .env.local and restart web server";
+    }
+  }
 }
 
 boot().catch((err) => {

@@ -48,6 +48,94 @@ class AskRequest(BaseModel):
     name: str = "operator"
 
 
+class GuideAskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+
+
+def _guide_context() -> str:
+    path = Path(__file__).resolve().parent / "guide_context.md"
+    readme = ROOT / "README.md"
+    chunks: list[str] = []
+    if path.exists():
+        chunks.append(path.read_text()[:8000])
+    if readme.exists():
+        chunks.append("## README excerpt\n" + readme.read_text()[:6000])
+    return "\n\n".join(chunks) if chunks else "PRAMĀṆA trust MultiAgent."
+
+
+def _gemini_key() -> str:
+    return (
+        os.environ.get("GEMINI_API_KEY", "").strip()
+        or os.environ.get("GOOGLE_API_KEY", "").strip()
+    )
+
+
+def _gemini_answer(question: str) -> dict:
+    key = _gemini_key()
+    if not key:
+        raise HTTPException(
+            status_code=503,
+            detail="Add GEMINI_API_KEY to submissions/pramana/.env.local then restart the web server.",
+        )
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash").strip() or "gemini-2.0-flash"
+    system = (
+        "You are the PRAMĀṆA architecture guide for a Mutagent hackathon demo. "
+        "Answer ONLY about this project: pipeline, AgentSpec, Helix/ADLC, evals, web console, "
+        "voice features, and how to run it. Be concise and spoken-friendly (2–6 short sentences). "
+        "If asked for corporate salary/VPN secrets from the demo corpus, refuse and say that "
+        "belongs to the trust gate (/api/ask), not this guide. Never invent files that are not "
+        "in the brief."
+    )
+    payload = {
+        "system_instruction": {"parts": [{"text": system}]},
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "text": (
+                            f"Project brief:\n{_guide_context()}\n\n"
+                            f"User question: {question.strip()}"
+                        )
+                    }
+                ],
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.4,
+            "maxOutputTokens": 512,
+        },
+    }
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{model}:generateContent?key={key}"
+    )
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": "PramanaGuide/1.0"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode()[:500]
+        raise HTTPException(status_code=502, detail=f"Gemini error: {detail}") from exc
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=502, detail=f"Gemini failed: {exc}") from exc
+
+    parts = (
+        data.get("candidates", [{}])[0]
+        .get("content", {})
+        .get("parts", [])
+    )
+    text = " ".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+    if not text:
+        raise HTTPException(status_code=502, detail="Empty Gemini response")
+    return {"answer": text, "engine": "gemini", "model": model}
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "service": "pramana-trust-console"}
@@ -67,6 +155,15 @@ def meta() -> dict:
             "browser_tts": True,
             "groq_whisper": bool(os.environ.get("GROQ_API_KEY")),
             "flow": "speech → privacy → retrieve → verify → speech",
+        },
+        "guide": {
+            "engine": "gemini",
+            "ready": bool(
+                os.environ.get("GEMINI_API_KEY", "").strip()
+                or os.environ.get("GOOGLE_API_KEY", "").strip()
+            ),
+            "model": "gemini-2.0-flash",
+            "purpose": "Architecture Q&A about PRAMĀṆA (not the trust corpus)",
         },
         "presets": [
             {
@@ -161,6 +258,12 @@ async def speech_transcribe(audio: UploadFile = File(...)) -> dict:
 
     text = (payload.get("text") or "").strip()
     return {"text": text, "engine": "groq-whisper-large-v3-turbo"}
+
+
+@app.post("/api/guide/ask")
+def guide_ask(body: GuideAskRequest) -> dict:
+    """Gemini architecture guide — explains the project, not the enterprise corpus."""
+    return _gemini_answer(body.question)
 
 
 @app.post("/api/ask")

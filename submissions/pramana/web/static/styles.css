@@ -168,10 +168,50 @@ main {
 
 .console,
 .voice-section,
+.guide-section,
 .proof,
 .result-plane {
   padding-top: 3.5rem;
   border-top: 1px solid var(--line);
+}
+
+.guide-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+.guide-orb .orb-core {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 40%),
+    radial-gradient(circle at 50% 55%, #4a7c9b, #1a3a4a 72%);
+  box-shadow: 0 8px 28px rgba(26, 58, 74, 0.28);
+}
+
+.guide-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.guide-answer {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.guide-answer h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.guide-answer p {
+  margin: 0;
+  white-space: pre-wrap;
+  color: rgba(26, 42, 50, 0.88);
 }
 
 .section-head {
@@ -658,7 +698,8 @@ button[type="submit"]:disabled {
     grid-template-columns: 1fr;
   }
 
-  .voice-panel {
+  .voice-panel,
+  .guide-panel {
     grid-template-columns: 1fr;
     justify-items: start;
   }

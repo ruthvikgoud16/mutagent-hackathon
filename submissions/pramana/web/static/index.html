@@ -45,6 +45,7 @@
       <div class="cta-row">
         <a class="cta-primary" href="#console">Open trust gate</a>
         <a class="cta-ghost" href="#voice">Talk by voice</a>
+        <a class="cta-ghost" href="#guide">Ask about architecture</a>
       </div>
     </section>
 
@@ -122,6 +123,53 @@
         </div>
       </section>
 
+      <section class="guide-section" id="guide" aria-label="Architecture guide">
+        <header class="section-head">
+          <h2>Ask about the project</h2>
+          <p>
+            Side guide powered by Gemini — ask how PRAMĀṆA is built (pipeline, Helix, evals).
+            Not the enterprise trust corpus.
+          </p>
+        </header>
+
+        <div class="guide-panel">
+          <button
+            type="button"
+            id="guide-orb"
+            class="orb guide-orb"
+            data-state="idle"
+            aria-label="Tap to ask about architecture"
+          >
+            <span class="orb-halo" aria-hidden="true"></span>
+            <span class="orb-core" aria-hidden="true"></span>
+          </button>
+
+          <div class="guide-copy">
+            <p id="guide-caption" class="caption">Tap orb or type — Gemini explains the build</p>
+            <p id="guide-heard" class="heard" hidden></p>
+            <form id="guide-form" class="guide-form">
+              <label class="query-field">
+                <span>Architecture question</span>
+                <textarea
+                  id="guide-q"
+                  rows="2"
+                  placeholder="How does the privacy → retrieve → verify pipeline work?"
+                  required
+                ></textarea>
+              </label>
+              <div class="actions">
+                <button type="submit" id="guide-btn">Ask Gemini</button>
+                <span id="guide-ready" class="hint"></span>
+              </div>
+            </form>
+            <article class="guide-answer" id="guide-answer-wrap" hidden>
+              <h3>Guide reply</h3>
+              <p id="guide-answer"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="result-plane" id="result" hidden aria-live="polite">
         <div class="result-head">
           <span class="status" id="status"></span>
@@ -180,6 +228,7 @@
 
     <p id="voice-status" hidden></p>
     <script src="/static/speech.js"></script>
+    <script src="/static/guide.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>

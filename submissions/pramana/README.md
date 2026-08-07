@@ -33,8 +33,8 @@ chmod +x web/run.sh && ./web/run.sh
 # open http://127.0.0.1:8787
 ```
 
-Use demo presets (allow / deny / redact / refuse), or scroll to **Voice to voice**:
-tap the orb (Chrome/Edge + mic), speak, hear the gated reply. Text console stays available.
+Use demo presets (allow / deny / redact / refuse), or scroll to **Voice to voice** (trust gate orb).
+**Ask about the project** is a separate Gemini guide (architecture Q&A + voice) — set `GEMINI_API_KEY` in `.env.local`.
 
 ### CLI
 

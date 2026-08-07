@@ -48,7 +48,11 @@ python3 eval/run_eval.py
 
 ```text
 submissions/pramana/
-  agentspec.yaml          # MultiAgent v0.3
+  .mutagent/spec/         # AgentSpec (design intent) + decisions log — Helix/judges look here
+    agentspec.yaml
+    agentspec.decisions.md
+  agentspec.yaml          # same card, kept at submission root for discoverability
+  README.md
   agent/                  # Privacy, Retrieval, Verify + CLI
   corpus/                 # docs + kg.json + policies.json
   eval/                   # 30 cases + runner + scorecard
@@ -56,6 +60,8 @@ submissions/pramana/
   traces/                 # per-run decision traces
   transcripts/            # ADLC session notes
 ```
+
+**AgentSpec note (from MutagenT):** design intent lives under [`.mutagent/spec/`](.mutagent/spec/) so it survives code churn and can port across targets (Mastra, DeepAgents, harness markdown, etc.). See [agentspec.mutagent.io](https://agentspec.mutagent.io/).
 
 ## Architecture (shipped cut)
 

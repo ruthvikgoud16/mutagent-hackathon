@@ -204,6 +204,8 @@ spec:
       implementation: { language: python, toolchain: pip }
       capabilityFit: "Deterministic multi-agent pipeline with local corpus, KG, and eval runner."
 
+  decisionsRef: ./agentspec.decisions.md
+
   evaluation:
     criteria:
       - { id: deny-unauthorized, description: "Unauthorized actors are denied before retrieval.", type: behavior, goal: "status=denied" }

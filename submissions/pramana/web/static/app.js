@@ -35,7 +35,6 @@ function showResult(data) {
   const plane = $("result");
   plane.hidden = false;
   plane.classList.remove("is-revealed");
-  // retrigger reveal animation
   void plane.offsetWidth;
   plane.classList.add("is-revealed");
 
@@ -80,10 +79,29 @@ function showResult(data) {
   plane.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function maybeSpeakResult(data) {
+  const speech = window.PramanaSpeech;
+  if (!speech) return;
+  const speakOut = $("speak-out")?.checked;
+  if (!speakOut) return;
+
+  const line = speech.speechLineForResult(data);
+  speech.setVoiceStatus("Speaking gated response…");
+  speech.speak(line, {
+    onEnd: () => {
+      speech.setVoiceStatus("Ready — hold mic to ask again.");
+      if ($("voice-loop")?.checked) {
+        setTimeout(() => speech.startListen(), 450);
+      }
+    },
+  });
+}
+
 async function onSubmit(event) {
   event.preventDefault();
   const btn = $("ask-btn");
   btn.disabled = true;
+  window.PramanaSpeech?.stopSpeaking();
   $("form-hint").textContent = "Running privacy → retrieve → verify…";
   try {
     const res = await fetch("/api/ask", {
@@ -101,8 +119,10 @@ async function onSubmit(event) {
     if (!res.ok) throw new Error(data.detail || "Ask failed");
     showResult(data);
     $("form-hint").textContent = "Trace written · same path Helix evaluates.";
+    maybeSpeakResult(data);
   } catch (err) {
     $("form-hint").textContent = err.message || "Request failed";
+    window.PramanaSpeech?.setVoiceStatus(err.message || "Request failed");
   } finally {
     btn.disabled = false;
   }
@@ -115,6 +135,15 @@ async function boot() {
   fillSelect($("clearance"), meta.clearances, "L2");
   renderPresets(meta.presets || []);
   $("ask-form").addEventListener("submit", onSubmit);
+
+  if (window.PramanaSpeech) {
+    window.PramanaSpeech.wireMic();
+    if (meta.speech?.groq_whisper) {
+      window.PramanaSpeech.setVoiceStatus(
+        "Speech ready — browser STT, Groq Whisper fallback available."
+      );
+    }
+  }
 }
 
 boot().catch((err) => {

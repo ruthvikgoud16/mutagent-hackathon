@@ -33,7 +33,10 @@ chmod +x web/run.sh && ./web/run.sh
 # open http://127.0.0.1:8787
 ```
 
-Use demo presets (allow / deny / redact / refuse). The UI calls the same MultiAgent Helix evaluates.
+Use demo presets (allow / deny / redact / refuse), or **speech → trust gate → speech**:
+hold the mic, ask aloud, hear the gated answer. Chrome/Edge Web Speech by default;
+optional Groq Whisper fallback when `GROQ_API_KEY` is in `.env.local`.
+The UI calls the same MultiAgent Helix evaluates.
 
 ### CLI
 

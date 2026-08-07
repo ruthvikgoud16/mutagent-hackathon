@@ -44,7 +44,7 @@
       </p>
       <div class="cta-row">
         <a class="cta-primary" href="#console">Open trust gate</a>
-        <a class="cta-ghost" href="#proof">See 30/30 proof</a>
+        <a class="cta-ghost" href="#voice">Speak to speak</a>
       </div>
     </section>
 
@@ -82,8 +82,31 @@
             ></textarea>
           </label>
 
+          <div class="voice-rail" id="voice" aria-label="Speech to speech">
+            <button type="button" id="mic-btn" class="mic-btn" aria-pressed="false">
+              <span class="mic-orb" aria-hidden="true"></span>
+              <span class="mic-label">Hold to speak</span>
+            </button>
+            <div class="voice-toggles">
+              <label class="toggle">
+                <input type="checkbox" id="speak-out" checked />
+                <span>Speak answers</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="voice-loop" />
+                <span>Voice loop</span>
+              </label>
+            </div>
+            <p id="voice-status" class="voice-status" aria-live="polite">
+              Speech → trust gate → speech. Chrome / Edge recommended.
+            </p>
+          </div>
+
           <div class="actions">
             <button type="submit" id="ask-btn">Run trust gate</button>
+            <button type="button" id="stop-speech" class="cta-ghost stop-speech" hidden>
+              Stop speaking
+            </button>
             <p id="form-hint" class="hint">Privacy → retrieve → verify. Deny short-circuits.</p>
           </div>
         </form>
@@ -147,6 +170,7 @@
       <span>MutagenT ADLC · fail-closed</span>
     </footer>
 
+    <script src="/static/speech.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>

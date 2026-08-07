@@ -8,7 +8,7 @@ Not a chatbot. Not the full platform poster. A shippable trust spine with ≥30 
 
 | Track | Evidence in this submission |
 |-------|-----------------------------|
-| Sophisticated agent | Privacy + Retrieval + Verify multi-agent with RBAC/ABAC, Hybrid GraphRAG, claim grounding |
+| Sophisticated agent | Privacy + Retrieval + Verify multi-agent + **enterprise web console** |
 | Self-evolving loop | Drive `*spec → *build → *evaluate → *diagnose → *optimize` (prompts below) |
 | Helix extension | [`helix/pramana-trust`](helix/pramana-trust/SKILL.md) — `*pramana-trust` |
 | Proof (≥20) | [`eval/cases.json`](eval/cases.json) — **30/30** via [`eval/scorecard.json`](eval/scorecard.json) |
@@ -24,6 +24,18 @@ Answer enterprise questions only when:
 Otherwise **deny / redact / refuse** — fail closed. Every run emits an audit event.
 
 ## Quick demo (<2 min)
+
+### Web trust console (enterprise UX)
+
+```bash
+cd submissions/pramana
+chmod +x web/run.sh && ./web/run.sh
+# open http://127.0.0.1:8787
+```
+
+Use demo presets (allow / deny / redact / refuse). The UI calls the same MultiAgent Helix evaluates.
+
+### CLI
 
 ```bash
 cd submissions/pramana
@@ -57,6 +69,7 @@ submissions/pramana/
   corpus/                 # docs + kg.json + policies.json
   eval/                   # 30 cases + runner + scorecard
   helix/pramana-trust/    # *pramana-trust Helix skill
+  web/                    # Enterprise trust console (FastAPI + UI)
   traces/                 # per-run decision traces
   transcripts/            # ADLC session notes
 ```

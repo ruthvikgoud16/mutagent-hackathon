@@ -1,1 +1,4 @@
-# PRAMĀṆA — no third-party deps required (stdlib only)
+# PRAMĀṆA agent is stdlib-only; web console needs:
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.0.0

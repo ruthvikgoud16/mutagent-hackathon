@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PRAMĀṆA — Enterprise Trust Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand-block">
+        <p class="eyebrow">Enterprise knowledge intelligence</p>
+        <h1 class="brand">PRAMĀṆA</h1>
+        <p class="lede">
+          Ask only what your role may know — answers are evidence-gated, or refused.
+        </p>
+      </div>
+      <p class="helix-note">
+        Powered by the same MultiAgent Helix specs under
+        <code>.mutagent/spec</code> · <code>*pramana-trust</code>
+      </p>
+    </header>
+
+    <main class="stage">
+      <section class="ask-plane" aria-label="Trust query">
+        <form id="ask-form">
+          <div class="identity">
+            <label>
+              Role
+              <select id="role" name="role" required></select>
+            </label>
+            <label>
+              Department
+              <select id="dept" name="dept" required></select>
+            </label>
+            <label>
+              Clearance
+              <select id="clearance" name="clearance" required></select>
+            </label>
+          </div>
+
+          <label class="query-label">
+            Enterprise question
+            <textarea
+              id="query"
+              name="query"
+              rows="3"
+              required
+              placeholder="e.g. How many PTO days do employees accrue per year?"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="ask-btn">Run trust gate</button>
+            <p id="form-hint" class="hint">Privacy → retrieve → verify. Deny short-circuits.</p>
+          </div>
+        </form>
+
+        <div class="presets" id="presets" aria-label="Demo presets"></div>
+      </section>
+
+      <section class="result-plane" id="result" hidden aria-live="polite">
+        <div class="result-head">
+          <span class="status" id="status"></span>
+          <div class="confidence" id="confidence-wrap">
+            <span class="conf-label">Confidence</span>
+            <div class="conf-bar"><i id="conf-fill"></i></div>
+            <span id="conf-val">0</span>
+          </div>
+        </div>
+
+        <article class="answer-block">
+          <h2>Response</h2>
+          <p id="answer"></p>
+        </article>
+
+        <div class="meta-grid">
+          <article>
+            <h3>Citations</h3>
+            <ul id="citations"></ul>
+          </article>
+          <article>
+            <h3>Explanation</h3>
+            <p id="explanation"></p>
+          </article>
+          <article>
+            <h3>Privacy decision</h3>
+            <p id="privacy"></p>
+          </article>
+          <article>
+            <h3>Audit</h3>
+            <pre id="audit"></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Right information · Right person · Proven &amp; verified</span>
+      <span>MutagenT ADLC · fail-closed</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PRAMĀṆA — Voice trust</title>
+    <title>PRAMĀṆA — Evidence-gated enterprise trust</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,68 +12,173 @@
     />
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
-  <body class="voice-app">
-    <div class="voice-bg" aria-hidden="true"></div>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-wash"></div>
+      <svg class="seal-field" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sealStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1f6f6a" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#c45c2a" stop-opacity="0.28" />
+          </linearGradient>
+        </defs>
+        <g class="seal-ring" fill="none" stroke="url(#sealStroke)" stroke-width="1.2">
+          <circle cx="900" cy="280" r="220" />
+          <circle cx="900" cy="280" r="168" />
+          <circle cx="900" cy="280" r="96" />
+          <path d="M900 60 L900 500 M680 280 L1120 280 M744 124 L1056 436 M1056 124 L744 436" />
+        </g>
+        <g class="lattice" stroke="#1a2a32" stroke-opacity="0.06" stroke-width="1">
+          <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M0 480 H1200 M0 600 H1200" />
+          <path d="M160 0 V800 M320 0 V800 M480 0 V800 M640 0 V800 M800 0 V800 M960 0 V800" />
+        </g>
+      </svg>
+    </div>
 
-    <header class="voice-top">
-      <p class="voice-brand">PRAMĀṆA</p>
-      <p class="voice-sub">Evidence-gated voice</p>
-    </header>
-
-    <main class="voice-stage" id="voice-stage">
-      <button
-        type="button"
-        id="orb"
-        class="orb"
-        aria-label="Tap to talk to PRAMĀṆA"
-        data-state="idle"
-      >
-        <span class="orb-halo" aria-hidden="true"></span>
-        <span class="orb-halo orb-halo-2" aria-hidden="true"></span>
-        <span class="orb-core" aria-hidden="true"></span>
-        <canvas id="orb-wave" class="orb-wave" width="280" height="280" aria-hidden="true"></canvas>
-      </button>
-
-      <p id="caption" class="caption">Tap the orb to talk</p>
-      <p id="heard" class="heard" hidden></p>
-
-      <div class="call-bar">
-        <button type="button" id="end-call" class="end-call" hidden>End</button>
+    <section class="hero" aria-label="PRAMĀṆA">
+      <p class="mark">Evidence before answer</p>
+      <h1 class="brand">PRAMĀṆA</h1>
+      <p class="headline">Enterprise knowledge that proves who may know.</p>
+      <p class="support">
+        Privacy gates every question. Hybrid retrieval finds evidence. Verify cites — or refuse.
+      </p>
+      <div class="cta-row">
+        <a class="cta-primary" href="#console">Open trust gate</a>
+        <a class="cta-ghost" href="#voice">Talk by voice</a>
       </div>
+    </section>
+
+    <main>
+      <section class="console" id="console" aria-label="Trust query console">
+        <header class="section-head">
+          <h2>Ask under identity</h2>
+          <p>Role, department, and clearance decide the corpus before any answer forms.</p>
+        </header>
+
+        <form id="ask-form" class="ask-form">
+          <div class="identity">
+            <label>
+              <span>Role</span>
+              <select id="role" name="role" required></select>
+            </label>
+            <label>
+              <span>Department</span>
+              <select id="dept" name="dept" required></select>
+            </label>
+            <label>
+              <span>Clearance</span>
+              <select id="clearance" name="clearance" required></select>
+            </label>
+          </div>
+
+          <label class="query-field">
+            <span>Enterprise question</span>
+            <textarea
+              id="query"
+              name="query"
+              rows="3"
+              required
+              placeholder="How many PTO days do employees accrue per year?"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="ask-btn">Run trust gate</button>
+            <p id="form-hint" class="hint">Privacy → retrieve → verify. Deny short-circuits.</p>
+          </div>
+        </form>
+
+        <div class="presets" id="presets" aria-label="Demo presets"></div>
+      </section>
+
+      <section class="voice-section" id="voice" aria-label="Voice to voice">
+        <header class="section-head">
+          <h2>Voice to voice</h2>
+          <p>Talk to the same trust gate — tap the orb, speak, hear the gated reply.</p>
+        </header>
+
+        <div class="voice-panel">
+          <button
+            type="button"
+            id="orb"
+            class="orb"
+            data-state="idle"
+            aria-label="Tap to talk"
+          >
+            <span class="orb-halo" aria-hidden="true"></span>
+            <span class="orb-core" aria-hidden="true"></span>
+          </button>
+          <div class="voice-copy">
+            <p id="caption" class="caption">Tap orb to talk · Chrome / Edge</p>
+            <p id="heard" class="heard" hidden></p>
+            <div class="voice-actions">
+              <label class="toggle">
+                <input type="checkbox" id="voice-loop" checked />
+                <span>Keep listening after reply</span>
+              </label>
+              <button type="button" id="end-call" class="end-call" hidden>End voice</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-plane" id="result" hidden aria-live="polite">
+        <div class="result-head">
+          <span class="status" id="status"></span>
+          <div class="confidence" id="confidence-wrap">
+            <span class="conf-label">Confidence</span>
+            <div class="conf-bar"><i id="conf-fill"></i></div>
+            <span id="conf-val">0</span>
+          </div>
+        </div>
+
+        <article class="answer-block">
+          <h2>Response</h2>
+          <p id="answer"></p>
+        </article>
+
+        <div class="meta-grid">
+          <div>
+            <h3>Citations</h3>
+            <ul id="citations"></ul>
+          </div>
+          <div>
+            <h3>Explanation</h3>
+            <p id="explanation"></p>
+          </div>
+          <div>
+            <h3>Privacy decision</h3>
+            <p id="privacy"></p>
+          </div>
+          <div>
+            <h3>Audit</h3>
+            <pre id="audit"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" id="proof" aria-label="Eval proof">
+        <header class="section-head">
+          <h2>Proof</h2>
+          <p>Deterministic suite judges every path — allow, deny, redact, refuse.</p>
+        </header>
+        <p class="proof-score">
+          <span class="proof-num">30</span><span class="proof-of">/30</span>
+          <span class="proof-label">pass · SHIP</span>
+        </p>
+        <p class="proof-note">
+          Same MultiAgent Helix evaluates under <code>.mutagent/spec</code> ·
+          <code>*pramana-trust</code>
+        </p>
+      </section>
     </main>
 
-    <aside class="identity-dock" aria-label="Speaking as">
-      <label>
-        <span>Role</span>
-        <select id="role"></select>
-      </label>
-      <label>
-        <span>Dept</span>
-        <select id="dept"></select>
-      </label>
-      <label>
-        <span>Clearance</span>
-        <select id="clearance"></select>
-      </label>
-    </aside>
+    <footer class="foot">
+      <span>Right information · Right person · Proven &amp; verified</span>
+      <span>MutagenT ADLC · fail-closed</span>
+    </footer>
 
-    <!-- Hidden hooks kept for API compatibility -->
-    <textarea id="query" hidden></textarea>
-    <form id="ask-form" hidden></form>
-    <div id="result" hidden>
-      <span id="status"></span>
-      <span id="conf-val"></span>
-      <i id="conf-fill"></i>
-      <p id="answer"></p>
-      <p id="explanation"></p>
-      <ul id="citations"></ul>
-      <p id="privacy"></p>
-      <pre id="audit"></pre>
-    </div>
-    <p id="form-hint" hidden></p>
     <p id="voice-status" hidden></p>
-    <div id="presets" hidden></div>
-
     <script src="/static/speech.js"></script>
     <script src="/static/app.js"></script>
   </body>

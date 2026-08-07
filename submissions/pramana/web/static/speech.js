@@ -1,36 +1,28 @@
 /**
- * ChatGPT-style voice orb: tap → listen → trust gate → speak → listen again.
- * Mic volume drives orb motion. No text chat UI.
+ * Voice section: tap orb → STT → /api/ask → TTS.
+ * Kept separate from the text console; does not take over the whole site.
  */
 (() => {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   const state = {
-    mode: "idle", // idle | listening | thinking | speaking
+    mode: "idle",
     session: false,
     recognition: null,
-    audioCtx: null,
-    analyser: null,
-    micStream: null,
-    raf: 0,
-    level: 0,
+    starting: false,
     onFinal: null,
-    onState: null,
   };
 
-  const orb = () => document.getElementById("orb");
-  const caption = () => document.getElementById("caption");
-  const heard = () => document.getElementById("heard");
-  const endBtn = () => document.getElementById("end-call");
+  const $ = (id) => document.getElementById(id);
 
   function setCaption(text) {
-    const el = caption();
+    const el = $("caption");
     if (el) el.textContent = text;
   }
 
   function setHeard(text, show) {
-    const el = heard();
+    const el = $("heard");
     if (!el) return;
     if (!show || !text) {
       el.hidden = true;
@@ -43,109 +35,45 @@
 
   function setMode(mode) {
     state.mode = mode;
-    const el = orb();
-    if (el) el.dataset.state = mode;
-    document.body.dataset.voice = mode;
-    if (typeof state.onState === "function") state.onState(mode);
-
-    if (mode === "idle") setCaption(state.session ? "Tap to keep talking" : "Tap the orb to talk");
-    if (mode === "listening") setCaption("Listening…");
-    if (mode === "thinking") setCaption("Checking evidence…");
-    if (mode === "speaking") setCaption("Speaking…");
-  }
-
-  async function ensureMicAnalyser() {
-    if (state.analyser) return;
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true },
-    });
-    state.micStream = stream;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    state.audioCtx = new Ctx();
-    const source = state.audioCtx.createMediaStreamSource(stream);
-    state.analyser = state.audioCtx.createAnalyser();
-    state.analyser.fftSize = 256;
-    source.connect(state.analyser);
-    pumpLevel();
-  }
-
-  function pumpLevel() {
-    cancelAnimationFrame(state.raf);
-    const data = new Uint8Array(state.analyser ? state.analyser.frequencyBinCount : 0);
-    const tick = () => {
-      let level = 0.08;
-      if (state.analyser && (state.mode === "listening" || state.mode === "speaking")) {
-        state.analyser.getByteFrequencyData(data);
-        let sum = 0;
-        for (let i = 0; i < data.length; i++) sum += data[i];
-        level = Math.min(1, (sum / data.length / 255) * 2.2);
-      } else if (state.mode === "speaking") {
-        level = 0.35 + Math.sin(Date.now() / 120) * 0.15;
-      } else if (state.mode === "thinking") {
-        level = 0.22 + Math.sin(Date.now() / 280) * 0.08;
-      }
-      state.level = level;
-      const el = orb();
-      if (el) el.style.setProperty("--level", level.toFixed(3));
-      drawWave(level);
-      state.raf = requestAnimationFrame(tick);
-    };
-    tick();
-  }
-
-  function drawWave(level) {
-    const canvas = document.getElementById("orb-wave");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-    const cx = w / 2;
-    const cy = h / 2;
-    ctx.clearRect(0, 0, w, h);
-    if (state.mode === "idle") return;
-
-    const rings = state.mode === "listening" ? 3 : 2;
-    for (let i = 0; i < rings; i++) {
-      const t = (Date.now() / 700 + i * 0.33) % 1;
-      const r = 70 + t * (55 + level * 70) + i * 10;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle =
-        state.mode === "listening"
-          ? `rgba(31, 111, 106, ${0.35 * (1 - t)})`
-          : state.mode === "speaking"
-            ? `rgba(196, 92, 42, ${0.4 * (1 - t)})`
-            : `rgba(26, 42, 50, ${0.2 * (1 - t)})`;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
+    const orb = $("orb");
+    if (orb) orb.dataset.state = mode;
+    if (mode === "idle") {
+      setCaption(state.session ? "Tap orb to talk again" : "Tap orb to talk · Chrome / Edge");
+    } else if (mode === "listening") setCaption("Listening… speak now");
+    else if (mode === "thinking") setCaption("Checking evidence…");
+    else if (mode === "speaking") setCaption("Speaking reply…");
   }
 
   function stopSpeaking() {
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    try {
+      window.speechSynthesis?.cancel();
+    } catch (_) {
+      /* ignore */
+    }
   }
 
   function stopListen() {
-    if (state.recognition) {
-      try {
-        state.recognition.onresult = null;
-        state.recognition.onend = null;
-        state.recognition.onerror = null;
-        state.recognition.abort();
-      } catch (_) {
-        /* ignore */
-      }
-      state.recognition = null;
+    const rec = state.recognition;
+    state.recognition = null;
+    if (!rec) return;
+    try {
+      rec.onresult = null;
+      rec.onerror = null;
+      rec.onend = null;
+      rec.abort();
+    } catch (_) {
+      /* ignore */
     }
   }
 
   function endSession() {
     state.session = false;
+    state.starting = false;
     stopListen();
     stopSpeaking();
     setHeard("", false);
     setMode("idle");
-    const end = endBtn();
+    const end = $("end-call");
     if (end) end.hidden = true;
   }
 
@@ -156,45 +84,40 @@
       return;
     }
     setMode("speaking");
-    const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1400));
-    utter.rate = 1.04;
-    utter.pitch = 1;
-    const voices = speechSynthesis.getVoices();
-    const preferred =
-      voices.find((v) => /en/i.test(v.lang) && /samantha|google uk|karen|moira|female/i.test(v.name)) ||
-      voices.find((v) => /^en(-|_)US/i.test(v.lang)) ||
-      voices.find((v) => /^en/i.test(v.lang));
-    if (preferred) utter.voice = preferred;
 
-    utter.onend = () => {
-      if (onEnd) onEnd();
+    // Chrome sometimes needs a tick after cancel
+    const run = () => {
+      const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1400));
+      utter.rate = 1.02;
+      utter.pitch = 1;
+      const voices = speechSynthesis.getVoices() || [];
+      const preferred =
+        voices.find((v) => /en/i.test(v.lang) && /Google US English|Samantha|Karen/i.test(v.name)) ||
+        voices.find((v) => /^en(-|_)US/i.test(v.lang)) ||
+        voices.find((v) => /^en/i.test(v.lang));
+      if (preferred) utter.voice = preferred;
+      utter.onend = () => onEnd && onEnd();
+      utter.onerror = () => onEnd && onEnd();
+      speechSynthesis.speak(utter);
     };
-    utter.onerror = () => {
-      if (onEnd) onEnd();
-    };
-    speechSynthesis.speak(utter);
+    setTimeout(run, 60);
   }
 
-  async function startListen() {
+  function startListen() {
+    if (state.starting || state.mode === "listening") return;
     if (!SpeechRecognition) {
-      setCaption("Use Chrome or Edge for voice.");
+      setCaption("Voice needs Chrome or Edge on this device");
       return;
     }
+
     stopSpeaking();
     stopListen();
-    try {
-      await ensureMicAnalyser();
-      if (state.audioCtx?.state === "suspended") await state.audioCtx.resume();
-    } catch (_) {
-      setCaption("Allow microphone access, then tap again.");
-      setMode("idle");
-      return;
-    }
-
+    state.starting = true;
     state.session = true;
-    const end = endBtn();
+    const end = $("end-call");
     if (end) end.hidden = false;
 
+    let finalText = "";
     const rec = new SpeechRecognition();
     state.recognition = rec;
     rec.lang = "en-US";
@@ -202,44 +125,48 @@
     rec.continuous = false;
     rec.maxAlternatives = 1;
 
-    let finalText = "";
-    setMode("listening");
-    setHeard("", false);
+    rec.onstart = () => {
+      state.starting = false;
+      setMode("listening");
+      setHeard("", false);
+    };
 
-    rec.onresult = (ev) => {
+    rec.onresult = (event) => {
       let interim = "";
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const t = ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalText += t;
-        else interim += t;
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const piece = event.results[i][0].transcript;
+        if (event.results[i].isFinal) finalText += piece;
+        else interim += piece;
       }
       const live = (finalText || interim).trim();
       if (live) setHeard(live, true);
     };
 
-    rec.onerror = (ev) => {
+    rec.onerror = (event) => {
+      state.starting = false;
       state.recognition = null;
-      if (ev.error === "aborted") return;
-      if (ev.error === "no-speech") {
-        setCaption("Didn’t catch that — tap to try again");
+      if (event.error === "aborted") return;
+      if (event.error === "no-speech") {
+        setCaption("No speech heard — tap orb and try again");
         setMode("idle");
         return;
       }
-      if (ev.error === "not-allowed") {
-        setCaption("Microphone blocked in browser settings");
+      if (event.error === "not-allowed") {
+        setCaption("Allow microphone in the browser address bar");
         setMode("idle");
         return;
       }
-      setCaption(`Voice error: ${ev.error}`);
+      setCaption(`Mic error: ${event.error}`);
       setMode("idle");
     };
 
     rec.onend = () => {
+      state.starting = false;
       state.recognition = null;
       const cleaned = finalText.trim();
       if (!cleaned) {
         if (state.mode === "listening") {
-          setCaption("Tap the orb and speak");
+          setCaption("Tap orb and speak clearly");
           setMode("idle");
         }
         return;
@@ -251,14 +178,34 @@
     try {
       rec.start();
     } catch (err) {
-      setCaption("Could not start mic — tap again");
-      setMode("idle");
+      state.starting = false;
+      state.recognition = null;
+      // InvalidStateError = already started; retry once
+      setTimeout(() => {
+        try {
+          const again = new SpeechRecognition();
+          state.recognition = again;
+          again.lang = "en-US";
+          again.interimResults = true;
+          again.continuous = false;
+          again.onstart = () => {
+            state.starting = false;
+            setMode("listening");
+          };
+          again.onresult = rec.onresult;
+          again.onerror = rec.onerror;
+          again.onend = rec.onend;
+          again.start();
+        } catch (e2) {
+          setCaption("Could not start mic — refresh and allow permissions");
+          setMode("idle");
+        }
+      }, 250);
     }
   }
 
   function toggleOrb() {
     if (state.mode === "listening") {
-      // User tapped to finish early — stop and finalize
       try {
         state.recognition?.stop();
       } catch (_) {
@@ -275,13 +222,13 @@
   }
 
   function wireOrb() {
-    const el = orb();
-    if (!el) return;
-    el.addEventListener("click", (e) => {
+    const orb = $("orb");
+    if (!orb) return;
+    orb.addEventListener("click", (e) => {
       e.preventDefault();
       toggleOrb();
     });
-    endBtn()?.addEventListener("click", (e) => {
+    $("end-call")?.addEventListener("click", (e) => {
       e.preventDefault();
       endSession();
     });
@@ -289,24 +236,20 @@
       speechSynthesis.getVoices();
       speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
     }
-    setMode("idle");
-    pumpLevel();
+    if (!SpeechRecognition) {
+      setCaption("Voice needs Chrome or Edge");
+      orb.disabled = true;
+    } else {
+      setMode("idle");
+    }
   }
 
   function speechLineForResult(data) {
-    const status = (data.status || "").replaceAll("_", " ");
     const answer = (data.answer || "").trim();
-    // Natural spoken line — status only when deny/refuse
-    if (data.status === "denied") {
-      return answer || "Access denied by the privacy policy.";
-    }
-    if (data.status === "refused") {
-      return answer || "I do not have enough evidence to answer that.";
-    }
-    if (data.status === "redacted_answer") {
-      return answer || "I can share a redacted answer only.";
-    }
-    return answer || `${status}.`;
+    if (data.status === "denied") return answer || "Access denied by the privacy policy.";
+    if (data.status === "refused") return answer || "I do not have enough evidence to answer that.";
+    if (data.status === "redacted_answer") return answer || "I can only share a redacted answer.";
+    return answer || "Done.";
   }
 
   window.PramanaSpeech = {
@@ -320,9 +263,7 @@
     setCaption,
     setHeard,
     speechLineForResult,
-    // legacy aliases
-    wireMic: wireOrb,
     setVoiceStatus: setCaption,
-    stopListen,
+    wireMic: wireOrb,
   };
 })();

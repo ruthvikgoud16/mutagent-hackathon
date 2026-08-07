@@ -33,9 +33,8 @@ chmod +x web/run.sh && ./web/run.sh
 # open http://127.0.0.1:8787
 ```
 
-Use the **voice orb** (ChatGPT-style): tap → speak → agent answers aloud through the same trust gate.
-Set role / dept / clearance at the bottom. Chrome or Edge + mic permission required.
-Text chat is intentionally gone — this is human ↔ agent voice.
+Use demo presets (allow / deny / redact / refuse), or scroll to **Voice to voice**:
+tap the orb (Chrome/Edge + mic), speak, hear the gated reply. Text console stays available.
 
 ### CLI
 

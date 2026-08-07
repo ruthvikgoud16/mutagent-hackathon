@@ -17,3 +17,6 @@ __pycache__/
 .claude/agents/
 .agents/
 .codex/
+
+.env
+.env.local

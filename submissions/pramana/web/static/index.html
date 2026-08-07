@@ -3,57 +3,82 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PRAMĀṆA — Enterprise Trust Console</title>
+    <title>PRAMĀṆA — Evidence-gated enterprise trust</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <div class="atmosphere" aria-hidden="true"></div>
-    <header class="top">
-      <div class="brand-block">
-        <p class="eyebrow">Enterprise knowledge intelligence</p>
-        <h1 class="brand">PRAMĀṆA</h1>
-        <p class="lede">
-          Ask only what your role may know — answers are evidence-gated, or refused.
-        </p>
-      </div>
-      <p class="helix-note">
-        Powered by the same MultiAgent Helix specs under
-        <code>.mutagent/spec</code> · <code>*pramana-trust</code>
-      </p>
-    </header>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-wash"></div>
+      <svg class="seal-field" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sealStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1f6f6a" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#c45c2a" stop-opacity="0.28" />
+          </linearGradient>
+        </defs>
+        <g class="seal-ring" fill="none" stroke="url(#sealStroke)" stroke-width="1.2">
+          <circle cx="900" cy="280" r="220" />
+          <circle cx="900" cy="280" r="168" />
+          <circle cx="900" cy="280" r="96" />
+          <path d="M900 60 L900 500 M680 280 L1120 280 M744 124 L1056 436 M1056 124 L744 436" />
+        </g>
+        <g class="lattice" stroke="#1a2a32" stroke-opacity="0.06" stroke-width="1">
+          <path d="M0 120 H1200 M0 240 H1200 M0 360 H1200 M0 480 H1200 M0 600 H1200" />
+          <path d="M160 0 V800 M320 0 V800 M480 0 V800 M640 0 V800 M800 0 V800 M960 0 V800" />
+        </g>
+      </svg>
+    </div>
 
-    <main class="stage">
-      <section class="ask-plane" aria-label="Trust query">
-        <form id="ask-form">
+    <section class="hero" aria-label="PRAMĀṆA">
+      <p class="mark">Evidence before answer</p>
+      <h1 class="brand">PRAMĀṆA</h1>
+      <p class="headline">Enterprise knowledge that proves who may know.</p>
+      <p class="support">
+        Privacy gates every question. Hybrid retrieval finds evidence. Verify cites — or refuse.
+      </p>
+      <div class="cta-row">
+        <a class="cta-primary" href="#console">Open trust gate</a>
+        <a class="cta-ghost" href="#proof">See 30/30 proof</a>
+      </div>
+    </section>
+
+    <main>
+      <section class="console" id="console" aria-label="Trust query console">
+        <header class="section-head">
+          <h2>Ask under identity</h2>
+          <p>Role, department, and clearance decide the corpus before any answer forms.</p>
+        </header>
+
+        <form id="ask-form" class="ask-form">
           <div class="identity">
             <label>
-              Role
+              <span>Role</span>
               <select id="role" name="role" required></select>
             </label>
             <label>
-              Department
+              <span>Department</span>
               <select id="dept" name="dept" required></select>
             </label>
             <label>
-              Clearance
+              <span>Clearance</span>
               <select id="clearance" name="clearance" required></select>
             </label>
           </div>
 
-          <label class="query-label">
-            Enterprise question
+          <label class="query-field">
+            <span>Enterprise question</span>
             <textarea
               id="query"
               name="query"
               rows="3"
               required
-              placeholder="e.g. How many PTO days do employees accrue per year?"
+              placeholder="How many PTO days do employees accrue per year?"
             ></textarea>
           </label>
 
@@ -82,23 +107,38 @@
         </article>
 
         <div class="meta-grid">
-          <article>
+          <div>
             <h3>Citations</h3>
             <ul id="citations"></ul>
-          </article>
-          <article>
+          </div>
+          <div>
             <h3>Explanation</h3>
             <p id="explanation"></p>
-          </article>
-          <article>
+          </div>
+          <div>
             <h3>Privacy decision</h3>
             <p id="privacy"></p>
-          </article>
-          <article>
+          </div>
+          <div>
             <h3>Audit</h3>
             <pre id="audit"></pre>
-          </article>
+          </div>
         </div>
+      </section>
+
+      <section class="proof" id="proof" aria-label="Eval proof">
+        <header class="section-head">
+          <h2>Proof</h2>
+          <p>Deterministic suite judges every path — allow, deny, redact, refuse.</p>
+        </header>
+        <p class="proof-score">
+          <span class="proof-num">30</span><span class="proof-of">/30</span>
+          <span class="proof-label">pass · SHIP</span>
+        </p>
+        <p class="proof-note">
+          Same MultiAgent Helix evaluates under <code>.mutagent/spec</code> ·
+          <code>*pramana-trust</code>
+        </p>
       </section>
     </main>
 

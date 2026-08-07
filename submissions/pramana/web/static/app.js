@@ -25,6 +25,7 @@ function renderPresets(presets) {
       $("dept").value = p.dept;
       $("clearance").value = p.clearance;
       $("query").focus();
+      $("console").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     root.appendChild(btn);
   });
@@ -33,6 +34,10 @@ function renderPresets(presets) {
 function showResult(data) {
   const plane = $("result");
   plane.hidden = false;
+  plane.classList.remove("is-revealed");
+  // retrigger reveal animation
+  void plane.offsetWidth;
+  plane.classList.add("is-revealed");
 
   const status = $("status");
   status.textContent = data.status.replaceAll("_", " ");

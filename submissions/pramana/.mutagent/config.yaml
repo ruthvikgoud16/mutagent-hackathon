@@ -9,6 +9,8 @@ global:
       credentials_ref: OPENROUTER_API_KEY
     - name: anthropic
       credentials_ref: ANTHROPIC_API_KEY
+    - name: groq
+      credentials_ref: GROQ_API_KEY
 
   workspace:
     repo: ruthvikgoud16/mutagent-hackathon

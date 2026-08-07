@@ -33,10 +33,9 @@ chmod +x web/run.sh && ./web/run.sh
 # open http://127.0.0.1:8787
 ```
 
-Use demo presets (allow / deny / redact / refuse), or **speech → trust gate → speech**:
-hold the mic, ask aloud, hear the gated answer. Chrome/Edge Web Speech by default;
-optional Groq Whisper fallback when `GROQ_API_KEY` is in `.env.local`.
-The UI calls the same MultiAgent Helix evaluates.
+Use the **voice orb** (ChatGPT-style): tap → speak → agent answers aloud through the same trust gate.
+Set role / dept / clearance at the bottom. Chrome or Edge + mic permission required.
+Text chat is intentionally gone — this is human ↔ agent voice.
 
 ### CLI
 

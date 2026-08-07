@@ -1,0 +1,63 @@
+# Helix / MutagenT unified config (v0.2.0)
+# PRAMĀṆA — local traces + BYOK via env credential refs (never raw secrets)
+
+config_version: "0.2.0"
+
+global:
+  providers:
+    - name: openrouter
+      credentials_ref: OPENROUTER_API_KEY
+    - name: anthropic
+      credentials_ref: ANTHROPIC_API_KEY
+
+  workspace:
+    repo: ruthvikgoud16/mutagent-hackathon
+    path: .
+
+  models:
+    default: openai/gpt-4o-mini
+    judge_model: openai/gpt-4o-mini
+
+  sources:
+    - name: pramana-local-traces
+      platform: local-jsonl
+      default: true
+      paths:
+        - traces/*.jsonl
+        - traces/helix/*.jsonl
+        - transcripts/helix-pi/*.jsonl
+      format: raw
+
+  targets:
+    - name: pramana-agent
+      platform: local-skill
+      subject: skill
+      mode: local
+      root: helix/pramana-trust
+      default: true
+      apply:
+        kind: report-only
+
+lifecycle:
+  agentspec:
+    spec_dir: .mutagent/spec
+
+  builder: {}
+
+  evaluator:
+    # Deterministic eval suite already ships under eval/ (30/30).
+    judge_runtime: user-framework
+
+  diagnostics:
+    apply: report-only
+    ask_tool:
+      runtime: generic
+    default_audience: internal
+
+triggers:
+  evaluate:
+    enabled: false
+    rules: []
+  diagnose:
+    enabled: false
+    rules: []

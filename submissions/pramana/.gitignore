@@ -18,3 +18,6 @@ dist/
 # Judge PDF generator scratch
 files/_gen/
 
+
+frontend/tsconfig.tsbuildinfo
+
